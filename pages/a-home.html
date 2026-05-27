@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Szabina — Field Notes, Issue I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5ecdc;
+    --bg-deep:#ede0c8;
+    --ink:#2b1c12;
+    --ink-soft:#5b4030;
+    --muted:#8b7866;
+    --rule:#d8c6ab;
+    --terra:#a83a1e;
+    --terra-deep:#7d2810;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond", Georgia, serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  body{padding:64px 120px 96px}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace;font-weight:400}
+  .small-caps{font-family:"IBM Plex Mono", monospace;text-transform:uppercase;letter-spacing:0.22em;font-size:11px;font-weight:400}
+  .italic{font-style:italic}
+
+  /* ───────── Masthead ───────── */
+  .masthead{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+  .mast-left{display:flex;flex-direction:column;gap:6px}
+  .mast-left .wordmark{font-size:34px;letter-spacing:0.32em;font-weight:500;text-transform:uppercase}
+  .mast-left .tag{font-style:italic;color:var(--ink-soft);font-size:17px;letter-spacing:0.01em}
+  .mast-right{text-align:right;display:flex;flex-direction:column;gap:6px}
+  .mast-right .issue{font-style:italic;font-size:17px;color:var(--ink-soft)}
+  .mast-right .meta{color:var(--muted)}
+
+  .topnav{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;color:var(--muted)}
+  .topnav .links{display:flex;gap:28px}
+
+  /* ───────── Opening essay ───────── */
+  .opener{padding:96px 0 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+  .opener .eyebrow{color:var(--terra);margin-bottom:24px}
+  .opener h1{font-weight:300;font-size:96px;line-height:0.98;letter-spacing:-0.012em;color:var(--ink)}
+  .opener h1 em{font-style:italic;color:var(--terra-deep);font-weight:300}
+  .opener .standfirst{font-size:21px;line-height:1.55;color:var(--ink-soft);font-weight:400;max-width:48ch}
+  .opener .standfirst::first-line{font-variant:small-caps;letter-spacing:0.04em}
+  .opener .standfirst .drop{float:left;font-size:84px;line-height:0.85;padding:6px 10px 0 0;color:var(--terra);font-weight:500}
+  .opener .by{margin-top:32px;color:var(--muted)}
+
+  /* ───────── Plate ───────── */
+  .plate{margin:24px 0 96px;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .plate .frame{width:100%;height:560px;background:#2b1c12;position:relative;overflow:hidden}
+  .plate .frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02) contrast(1.02)}
+  .plate .cap{display:flex;justify-content:space-between;width:100%;color:var(--muted);align-items:baseline}
+  .plate .cap .left{font-style:italic;font-size:16px;color:var(--ink-soft)}
+  .plate .cap .right{display:flex;gap:24px}
+
+  /* ───────── The Index ───────── */
+  .section-head{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:end;padding:24px 0 36px;border-bottom:2px solid var(--ink)}
+  .section-head h2{font-weight:300;font-size:64px;letter-spacing:-0.01em;line-height:0.9}
+  .section-head .sub{font-style:italic;color:var(--ink-soft);font-size:19px;padding-bottom:10px}
+  .section-head .count{color:var(--muted);padding-bottom:14px}
+
+  .index{list-style:none;border-bottom:1px solid var(--rule)}
+  .entry{display:grid;grid-template-columns:64px 1.5fr 1.1fr 220px 110px;gap:32px;padding:28px 0;border-top:1px solid var(--rule);align-items:start;position:relative}
+  .entry:first-child{border-top:0}
+  .entry .num{font-style:italic;color:var(--terra);font-size:34px;font-weight:300;line-height:1;padding-top:4px}
+  .entry .title{font-size:30px;line-height:1.12;font-weight:400;letter-spacing:-0.005em}
+  .entry .title em{color:var(--terra-deep)}
+  .entry .excerpt{font-size:17px;line-height:1.45;color:var(--ink-soft);font-weight:400}
+  .entry .place-col{display:flex;flex-direction:column;gap:6px;color:var(--ink-soft)}
+  .entry .place-col .place{font-style:italic;font-size:18px}
+  .entry .place-col .date{color:var(--muted)}
+  .entry .read{display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--muted);padding-top:6px}
+  .entry .read .arrow{font-size:28px;color:var(--ink);font-family:"Cormorant Garamond", serif}
+
+  /* Featured entries get an image plate beneath the row */
+  .entry.featured{grid-template-columns:64px 1fr 1fr;gap:48px;padding:40px 0}
+  .entry.featured .num{font-size:42px;padding-top:8px}
+  .entry.featured .title{font-size:46px;line-height:1.05;font-weight:300;letter-spacing:-0.012em}
+  .entry.featured .img-side{grid-row:1 / span 2;grid-column:3;height:380px;overflow:hidden;background:#2b1c12}
+  .entry.featured .img-side img{width:100%;height:100%;object-fit:cover}
+  .entry.featured .body{grid-column:2;display:flex;flex-direction:column;gap:18px}
+  .entry.featured .body .place-line{display:flex;gap:18px;align-items:baseline;color:var(--muted)}
+  .entry.featured .body .place-line .place{font-style:italic;color:var(--ink-soft);font-size:18px}
+  .entry.featured .body .excerpt{font-size:19px;line-height:1.55}
+  .entry.featured .read{grid-column:2}
+
+  /* ───────── Mid-page colophon ───────── */
+  .colophon{margin:120px 0 96px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:80px;padding:64px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .colophon h3{font-size:14px;letter-spacing:0.22em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;font-weight:400;margin-bottom:18px;color:var(--ink-soft)}
+  .colophon p{font-size:19px;line-height:1.55;color:var(--ink-soft);font-style:italic;font-weight:300}
+  .colophon .stat{font-size:64px;line-height:1;font-weight:300;color:var(--terra-deep);margin-bottom:8px;font-style:normal}
+  .colophon .stat-label{font-size:15px;font-style:italic;color:var(--ink-soft)}
+
+  /* ───────── Footer ───────── */
+  .foot{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:48px 0 0;border-top:1px solid var(--rule);align-items:start}
+  .foot .sig{font-size:54px;font-style:italic;font-weight:300;color:var(--ink);letter-spacing:-0.015em;line-height:1}
+  .foot .sig .amp{color:var(--terra)}
+  .foot .right{text-align:right;display:flex;flex-direction:column;gap:14px;color:var(--ink-soft)}
+  .foot .right .ig{font-size:22px;font-style:italic}
+  .foot .right .ig a:hover{color:var(--terra)}
+  .foot .right .where{color:var(--muted)}
+
+  /* ─── Helpers ─── */
+  .rule-dot{width:6px;height:6px;background:var(--terra);border-radius:50%;display:inline-block;vertical-align:middle;margin:0 10px}
+  .entry:hover{background:rgba(168,58,30,0.03)}
+  .entry:hover .arrow{color:var(--terra);transform:translateX(6px);transition:.18s}
+  .arrow{transition:.18s}
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="mast-left">
+      <div class="wordmark">Szabina</div>
+      <div class="tag">A field journal of places &amp; the weather inside them.</div>
+    </div>
+    <div class="mast-right">
+      <div class="issue mono">Issue Nº I</div>
+      <div class="meta small-caps">Summer · Twenty-Five</div>
+    </div>
+  </header>
+
+  <nav class="topnav small-caps">
+    <div class="links">
+      <a href="#">The Index</a>
+      <a href="#">Plates</a>
+      <a href="#">About the Author</a>
+      <a href="#">Colophon</a>
+    </div>
+    <div>@szabina.bks &nbsp;·&nbsp; Page, AZ → Antwerp</div>
+  </nav>
+
+  <section class="opener">
+    <div>
+      <div class="eyebrow small-caps">An opening, of sorts</div>
+      <h1>Twelve places, &nbsp;and the <em>weather</em> they left inside of me.</h1>
+    </div>
+    <div>
+      <p class="standfirst"><span class="drop">T</span>his summer I drove a small car through several large countries and came back quieter than I left. What follows is the record &mdash; the high light and the low light, the sleep and the lack of it, the canyons that asked questions I could not answer. I&rsquo;m writing it down because some of it was beautiful and some of it was not, and both deserve a page.</p>
+      <p class="by mono">&mdash; Szabina B., <span class="italic">somewhere between the desert and home</span></p>
+    </div>
+  </section>
+
+  <figure class="plate">
+    <div class="frame"><img src="../images/05-antelope.jpg" alt="Upper Antelope Canyon"></div>
+    <figcaption class="cap">
+      <div class="left">&ldquo;The place where <em>is this real</em> leaves your mouth a hundred times.&rdquo;</div>
+      <div class="right">
+        <span class="mono">Plate I</span>
+        <span class="mono">Upper Antelope Canyon, AZ</span>
+        <span class="mono">23·VII·25</span>
+      </div>
+    </figcaption>
+  </figure>
+
+  <section>
+    <div class="section-head">
+      <h2>The Index</h2>
+      <div class="sub">Twelve pieces, in the order they happened.</div>
+      <div class="count mono">001 — 012</div>
+    </div>
+
+    <ol class="index">
+
+      <!-- I — Monument Valley -->
+      <li class="entry featured">
+        <div class="num">I</div>
+        <div class="body">
+          <div class="title">The Highway That Wouldn&rsquo;t <em>Stop Running</em></div>
+          <div class="place-line">
+            <span class="place">Monument Valley</span>
+            <span class="mono">Utah · Arizona</span>
+            <span class="rule-dot"></span>
+            <span class="mono">19·VII·25</span>
+          </div>
+          <p class="excerpt">A single sandstone spire holds the last of the day. The road that brought me here was named, in the end, by a man who simply would not stop running &mdash; and I understood him better than I expected to.</p>
+        </div>
+        <div class="img-side"><img src="../images/01-monument-valley.jpg" alt="Monument Valley"></div>
+        <div class="read"><span>Read &nbsp;</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- II — Death Valley -->
+      <li class="entry">
+        <div class="num">II</div>
+        <div class="title">Below the Sea, <em>Above</em> the Sky</div>
+        <p class="excerpt">This place earned its name. Below sea level, above the clouds, nothing in between except the heat and a few honest thoughts about endings.</p>
+        <div class="place-col"><span class="place">Death Valley</span><span class="mono">California · USA</span></div>
+        <div class="read"><span class="mono">20·VII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- III — Arizona -->
+      <li class="entry">
+        <div class="num">III</div>
+        <div class="title">Please Never <em>Find Me</em></div>
+        <p class="excerpt">I&rsquo;m going to hide somewhere in Arizona. There are folds in the red rock big enough to lose a life inside of, and most days that sounds like an offer worth considering.</p>
+        <div class="place-col"><span class="place">Vermilion Cliffs</span><span class="mono">Arizona · USA</span></div>
+        <div class="read"><span class="mono">21·VII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- IV — Grand Canyon -->
+      <li class="entry featured">
+        <div class="num">IV</div>
+        <div class="body">
+          <div class="title">The <em>Biggest</em> of All</div>
+          <div class="place-line">
+            <span class="place">Grand Canyon, South Kaibab Trail</span>
+            <span class="mono">Arizona · USA</span>
+            <span class="rule-dot"></span>
+            <span class="mono">22·VII·25</span>
+          </div>
+          <p class="excerpt">No photograph survives this place. You stand at the rim and the scale rearranges your idea of what a hole in the earth can be. I cried twice on the way down and once on the way up, and only one of those times was from the heat.</p>
+        </div>
+        <div class="img-side"><img src="../images/04-grand-canyon.jpg" alt="Grand Canyon"></div>
+        <div class="read"><span>Read &nbsp;</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- V — Antelope Canyon -->
+      <li class="entry">
+        <div class="num">V</div>
+        <div class="title"><em>Is</em> This Real</div>
+        <p class="excerpt">The walls move like fabric. The light arrives once a day and the rest is patience. Solo-traveller souls share looks and ask nothing.</p>
+        <div class="place-col"><span class="place">Upper Antelope Canyon</span><span class="mono">Page, Arizona</span></div>
+        <div class="read"><span class="mono">23·VII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- VI — Zion -->
+      <li class="entry">
+        <div class="num">VI</div>
+        <div class="title">On the Way to <em>Angels Landing</em></div>
+        <p class="excerpt">Nature never disappoints, at least in Utah. The trail folds itself into the cliff like a question being asked over and over, and the answer is &mdash; keep climbing.</p>
+        <div class="place-col"><span class="place">Zion Canyon</span><span class="mono">Utah · USA</span></div>
+        <div class="read"><span class="mono">25·VII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- VII — Sequoia -->
+      <li class="entry featured">
+        <div class="num">VII</div>
+        <div class="body">
+          <div class="title">Twenty-Nine, in the Company of <em>Two Thousand</em></div>
+          <div class="place-line">
+            <span class="place">Sequoia National Park</span>
+            <span class="mono">California · USA</span>
+            <span class="rule-dot"></span>
+            <span class="mono">27·VII·25</span>
+          </div>
+          <p class="excerpt">Twenty-nine years doesn&rsquo;t feel like a lot when you&rsquo;re standing next to ladies who were here for two thousand. The forest does not console you so much as quietly correct your sense of proportion.</p>
+        </div>
+        <div class="img-side"><img src="../images/07-sequoia.jpg" alt="Sequoia"></div>
+        <div class="read"><span>Read &nbsp;</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- VIII — Sleep? -->
+      <li class="entry">
+        <div class="num">VIII</div>
+        <div class="title">Could Not <em>Sleep</em></div>
+        <p class="excerpt">4:30 AM, could not sleep. 5:21 AM, no sun today. 5:25 AM, sun left the chat. A short obituary for a morning that almost happened.</p>
+        <div class="place-col"><span class="place">Horseshoe Bend Overlook</span><span class="mono">Page, Arizona</span></div>
+        <div class="read"><span class="mono">30·VII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- IX — Golden Hour -->
+      <li class="entry">
+        <div class="num">IX</div>
+        <div class="title">A Random <em>Blessing</em></div>
+        <p class="excerpt">A random blessing on the way out of the woods. Love ya, golden hour. We&rsquo;ll meet again, probably when I&rsquo;ve given up on you.</p>
+        <div class="place-col"><span class="place">Sequoia National Park</span><span class="mono">California · USA</span></div>
+        <div class="read"><span class="mono">01·VIII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- X — Yosemite -->
+      <li class="entry">
+        <div class="num">X</div>
+        <div class="title">Memorial Day, <em>Mist Trail</em></div>
+        <p class="excerpt">The Memorial Day crowd got me. The bears did not. Halfway up I forgot what I was here for and let the spray decide.</p>
+        <div class="place-col"><span class="place">Vernal &amp; Nevada Falls, Yosemite</span><span class="mono">California · USA</span></div>
+        <div class="read"><span class="mono">02·VIII·25</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- XI — Lommelwood -->
+      <li class="entry featured">
+        <div class="num">XI</div>
+        <div class="body">
+          <div class="title">My Favorite <em>Energy</em></div>
+          <div class="place-line">
+            <span class="place">MXGP of Flanders, Lommelwood</span>
+            <span class="mono">Belgium · BE</span>
+            <span class="rule-dot"></span>
+            <span class="mono">03·VIII·25</span>
+          </div>
+          <p class="excerpt">Welcome to Lommelwood. Two-stroke, four-stroke, sunburn, beer, the kind of cheering you feel through your shoes. A reminder that beauty doesn&rsquo;t have to be quiet to be holy.</p>
+        </div>
+        <div class="img-side"><img src="../images/11-lommelwood.jpg" alt="Lommelwood"></div>
+        <div class="read"><span>Read &nbsp;</span><span class="arrow">→</span></div>
+      </li>
+
+      <!-- XII — Santa Monica -->
+      <li class="entry">
+        <div class="num">XII</div>
+        <div class="title">Pacific Park, <em>No One Awake</em></div>
+        <p class="excerpt">Early morning, no crowd. Fresh air and a rising sun at one of the most iconic spots in the world. Briefly, the carousel was mine.</p>
+        <div class="place-col"><span class="place">Santa Monica Pier</span><span class="mono">California · USA</span></div>
+        <div class="read"><span class="mono">05·VIII·25</span><span class="arrow">→</span></div>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="colophon">
+    <div>
+      <h3>The Project</h3>
+      <p>Twelve short pieces written during, and a little after, a slow drive through the American Southwest, ending at a motocross track in Belgium and a quiet pier in California. No sponsors. One car. A lot of bad coffee.</p>
+    </div>
+    <div>
+      <div class="stat">8,420</div>
+      <div class="stat-label">kilometres driven, give or take a wrong turn near Tuba City.</div>
+    </div>
+    <div>
+      <div class="stat">37&nbsp;°C</div>
+      <div class="stat-label">average air temperature inside the car at noon, with the windows open.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="sig">— Szabina<span class="amp">.</span></div>
+    <div class="right">
+      <div class="ig">Pictures live at <a href="https://instagram.com/szabina.bks">@szabina.bks</a> →</div>
+      <div class="where mono">Words written between Page, AZ and Antwerp, BE. Set in Cormorant Garamond &amp; IBM Plex Mono. © MMXXV.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

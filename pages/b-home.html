@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Szabina — Field / Folio, Vol. I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#efe5d2;
+    --bg-panel:#e7d9bd;
+    --paper:#f8f1e2;
+    --ink:#1a0c05;
+    --ink-soft:#3b251a;
+    --muted:#7a6450;
+    --terra:#b8401b;
+    --terra-deep:#7a2a10;
+    --mahogany:#4a1c0c;
+    --rule:#3b251a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Spectral", Georgia, serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  body{padding:0}
+  a{color:inherit;text-decoration:none}
+  .display{font-family:"Bodoni Moda", "Didot", serif;font-weight:500;letter-spacing:-0.015em}
+  .sans{font-family:"Archivo", -apple-system, sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.16em;font-size:11px}
+  .italic{font-style:italic}
+
+  /* ───────── Top bar ───────── */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 56px;border-bottom:1px solid var(--rule);background:var(--bg)}
+  .topbar .brand{font-family:"Bodoni Moda",serif;font-weight:700;font-size:22px;letter-spacing:-0.01em}
+  .topbar .brand .dot{color:var(--terra)}
+  .topbar nav{display:flex;gap:36px}
+  .topbar nav a{position:relative}
+  .topbar nav a.active{color:var(--terra)}
+  .topbar .right{display:flex;gap:36px;align-items:center}
+  .topbar .ig{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:0}
+
+  /* ───────── Masthead ───────── */
+  .masthead{padding:64px 56px 36px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;border-bottom:1px solid var(--rule)}
+  .masthead .title{font-family:"Bodoni Moda",serif;font-weight:800;line-height:0.82;letter-spacing:-0.04em;font-size:240px;color:var(--ink)}
+  .masthead .title .slash{color:var(--terra);font-weight:400;font-style:italic}
+  .masthead .title em{font-style:italic;font-weight:500;color:var(--mahogany)}
+  .masthead .meta{display:flex;flex-direction:column;gap:8px;text-align:right;padding-bottom:24px}
+  .masthead .meta .v{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:48px;color:var(--terra);line-height:1}
+  .masthead .meta .x{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);font-size:18px;margin-top:4px}
+  .strap{padding:14px 56px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;font-size:12px;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:0.22em}
+  .strap .seg{display:flex;gap:32px}
+
+  /* ───────── Hero ───────── */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:660px}
+  .hero .left{padding:96px 64px 80px 56px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--rule)}
+  .hero .left .eyebrow{color:var(--terra);margin-bottom:36px}
+  .hero .left h1{font-family:"Bodoni Moda",serif;font-weight:500;font-size:84px;line-height:0.98;letter-spacing:-0.02em;color:var(--ink)}
+  .hero .left h1 em{font-style:italic;color:var(--terra-deep);font-weight:400}
+  .hero .left .lede{font-size:22px;line-height:1.5;color:var(--ink-soft);max-width:42ch;margin-top:36px;font-weight:400}
+  .hero .left .by{display:flex;gap:24px;align-items:baseline;margin-top:48px;color:var(--muted)}
+  .hero .left .by .name{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--ink);font-size:24px}
+  .hero .right{position:relative;background:var(--terra);overflow:hidden}
+  .hero .right img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.92}
+  .hero .right::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(184,64,27,.05), rgba(74,28,12,.35));pointer-events:none}
+  .hero .right .badge{position:absolute;top:32px;left:32px;background:var(--paper);color:var(--ink);padding:14px 18px;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;display:flex;flex-direction:column;gap:4px}
+  .hero .right .badge .big{font-family:"Bodoni Moda",serif;font-style:italic;text-transform:none;letter-spacing:-.01em;font-size:32px;color:var(--terra)}
+  .hero .right .cap{position:absolute;bottom:32px;left:32px;right:32px;color:var(--paper);display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px}
+
+  /* ───────── Section header ───────── */
+  .sec-head{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:end;padding:80px 56px 28px;border-bottom:2px solid var(--ink)}
+  .sec-head .num{font-family:"Bodoni Moda",serif;font-weight:400;font-style:italic;font-size:120px;color:var(--terra);line-height:.8}
+  .sec-head h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:64px;line-height:1;letter-spacing:-0.015em;padding-bottom:8px}
+  .sec-head h2 em{font-style:italic;color:var(--mahogany)}
+  .sec-head .right{text-align:right;padding-bottom:18px;color:var(--ink-soft);font-style:italic;font-size:18px;max-width:32ch}
+
+  /* ───────── Index grid ───────── */
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:0 56px}
+  .card{padding:32px 28px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:18px;position:relative;cursor:pointer;background:var(--bg)}
+  .card:nth-child(6n){border-right:0}
+  .card:hover{background:var(--bg-panel)}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted)}
+  .card .top .n{font-family:"Bodoni Moda",serif;font-style:italic;font-size:28px;color:var(--terra);line-height:1}
+  .card .top .d{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-family:"Archivo",sans-serif}
+  .card .pic{margin:0 -28px;height:240px;background:var(--ink);overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:cover}
+  .card h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:30px;line-height:1.05;letter-spacing:-0.012em}
+  .card h3 em{font-style:italic;color:var(--mahogany)}
+  .card .place{font-family:"Spectral",serif;font-style:italic;font-size:17px;color:var(--ink-soft)}
+  .card .exc{font-size:16px;line-height:1.5;color:var(--ink-soft)}
+  .card .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;color:var(--muted);font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:10px}
+  .card .foot .arrow{font-family:"Bodoni Moda",serif;font-size:18px;font-style:italic;letter-spacing:0;color:var(--terra);transition:.18s}
+  .card:hover .foot .arrow{transform:translateX(6px)}
+
+  /* size variants */
+  .span-2{grid-column:span 2}
+  .span-3{grid-column:span 3}
+  .span-4{grid-column:span 4}
+  .span-6{grid-column:span 6}
+
+  .card.text-led .pic{display:none}
+  .card.dark{background:var(--ink);color:var(--paper)}
+  .card.dark:hover{background:#2a1808}
+  .card.dark .top, .card.dark .place, .card.dark .exc, .card.dark .foot{color:#d4c2a8}
+  .card.dark .top .n,.card.dark h3 em,.card.dark .foot .arrow{color:#f0a070}
+  .card.dark .foot{border-top-color:#3b251a}
+
+  .card.terra{background:var(--terra);color:var(--paper)}
+  .card.terra:hover{background:#a03415}
+  .card.terra .top,.card.terra .place,.card.terra .exc,.card.terra .foot{color:#fce7d0}
+  .card.terra .top .n,.card.terra h3 em,.card.terra .foot .arrow{color:#ffd7a8}
+  .card.terra .foot{border-top-color:#7a2a10}
+
+  /* hero card (image full bleed inside) */
+  .card.hero-card{padding:0;border:none;overflow:hidden;position:relative;min-height:520px}
+  .card.hero-card .pic{margin:0;height:100%;position:absolute;inset:0}
+  .card.hero-card .overlay{position:relative;z-index:2;padding:36px 32px;color:var(--paper);display:flex;flex-direction:column;height:100%;justify-content:space-between;background:linear-gradient(180deg, rgba(20,10,5,.1) 0%, rgba(20,10,5,.6) 100%)}
+  .card.hero-card .overlay .top{color:#f0d6b8}
+  .card.hero-card .overlay .top .n{color:#ffd7a8}
+  .card.hero-card .overlay h3{font-size:54px;line-height:1;color:#fff}
+  .card.hero-card .overlay h3 em{color:#ffb88c}
+  .card.hero-card .overlay .place{color:#f0d6b8}
+  .card.hero-card .overlay .foot{border-top-color:rgba(255,255,255,.2);color:#f0d6b8}
+  .card.hero-card .overlay .foot .arrow{color:#ffd7a8}
+
+  /* ───────── Pull block ───────── */
+  .pull-block{margin:80px 56px;padding:80px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;border:1px solid var(--rule)}
+  .pull-block .lq{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;font-size:280px;line-height:.6;color:var(--terra);font-variant-numeric:lining-nums}
+  .pull-block .q{font-family:"Bodoni Moda",serif;font-weight:400;font-size:48px;line-height:1.15;color:var(--paper);letter-spacing:-0.01em}
+  .pull-block .q em{font-style:italic;color:#ffb88c}
+  .pull-block .by{margin-top:24px;color:#d4c2a8;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px}
+
+  /* ───────── About strip ───────── */
+  .about{padding:64px 56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:80px;border-bottom:1px solid var(--rule)}
+  .about h4{font-family:"Bodoni Moda",serif;font-weight:500;font-size:32px;line-height:1.05;margin-bottom:18px;letter-spacing:-0.01em}
+  .about h4 em{font-style:italic;color:var(--terra-deep)}
+  .about p{font-size:17px;line-height:1.55;color:var(--ink-soft)}
+  .about .lab{color:var(--terra);margin-bottom:14px}
+
+  /* ───────── Footer ───────── */
+  .footer{padding:64px 56px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:2fr 1fr 1fr;gap:64px;align-items:start}
+  .footer .ft-brand{font-family:"Bodoni Moda",serif;font-weight:800;font-size:84px;line-height:.85;letter-spacing:-0.03em}
+  .footer .ft-brand em{font-style:italic;color:var(--terra)}
+  .footer .ft-tag{font-family:"Spectral",serif;font-style:italic;color:#d4c2a8;font-size:20px;margin-top:18px;max-width:36ch}
+  .footer .col h5{color:#ffb88c;margin-bottom:18px}
+  .footer .col a{display:block;padding:6px 0;color:#e5d4ba;font-style:italic;font-size:18px}
+  .footer .col a:hover{color:var(--paper)}
+  .footer .ig-big{font-family:"Bodoni Moda",serif;font-style:italic;font-size:36px;color:var(--terra);margin-top:8px;display:inline-block;border-bottom:1px solid var(--terra);padding-bottom:4px}
+
+  .copy{padding:24px 56px;background:#0c0703;color:#7a6450;display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.22em}
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Szabina<span class="dot">.</span></div>
+    <nav class="sans">
+      <a href="#" class="active">Folio</a>
+      <a href="#">Index</a>
+      <a href="#">Plates</a>
+      <a href="#">About</a>
+      <a href="#">Subscribe</a>
+    </nav>
+    <div class="right sans">
+      <a href="https://instagram.com/szabina.bks" class="ig">@szabina.bks ↗</a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="title">FIELD<span class="slash">/</span><em>folio</em></div>
+    <div class="meta">
+      <div class="v">Vol. I</div>
+      <div class="x">Twelve pieces · Summer Twenty-Five</div>
+    </div>
+  </header>
+
+  <div class="strap">
+    <div class="seg">
+      <span>· The Desert</span>
+      <span>· The Forest</span>
+      <span>· The Pier</span>
+      <span>· The Track</span>
+    </div>
+    <div>Issue closes 31 · VIII · 25</div>
+  </div>
+
+  <section class="hero">
+    <div class="left">
+      <div>
+        <div class="eyebrow sans">An opening — by the author</div>
+        <h1>Twelve places, and the <em>weather</em> they left inside&nbsp;of me.</h1>
+        <p class="lede">A slow drive through the American Southwest, ending at a motocross track in Belgium and a quiet pier in California. The high light and the low light. The sleep and the lack of it. The canyons that asked questions I could not answer.</p>
+      </div>
+      <div class="by">
+        <span class="sans">Words &amp; pictures by</span>
+        <span class="name">Szabina B.</span>
+        <span class="sans">· Antwerp / Page, AZ</span>
+      </div>
+    </div>
+    <div class="right">
+      <img src="../images/01-monument-valley.jpg" alt="Monument Valley">
+      <div class="badge">
+        <span>Cover plate</span>
+        <span class="big">Totem Pole</span>
+        <span>Monument Valley · 19·VII·25</span>
+      </div>
+      <div class="cap">
+        <span>Plate Nº 01 / 24</span>
+        <span>ƒ/5.6 · 1/640s · ISO 200</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <div class="num">12</div>
+    <h2>The <em>Index</em>, in the order they happened.</h2>
+    <div class="right">Each piece is a place, a date, and the small private weather that came with it. Read them in order, or don&rsquo;t.</div>
+  </div>
+
+  <section class="grid">
+
+    <!-- Row 1: featured hero (4) + tall (2) -->
+    <a class="card hero-card span-4" href="b-post.html">
+      <div class="pic"><img src="../images/04-grand-canyon.jpg" alt="Grand Canyon"></div>
+      <div class="overlay">
+        <div class="top"><span class="n">IV</span><span class="d">22·VII·25 · Featured</span></div>
+        <div>
+          <h3>The <em>Biggest</em> of all.</h3>
+          <div class="place">Grand Canyon, South Kaibab Trail</div>
+        </div>
+        <div class="foot"><span>Arizona · USA</span><span>Read piece <span class="arrow">→</span></span></div>
+      </div>
+    </a>
+
+    <a class="card span-2 dark">
+      <div class="top"><span class="n">I</span><span class="d">19·VII·25</span></div>
+      <h3>The highway that wouldn&rsquo;t <em>stop running</em>.</h3>
+      <div class="place">Monument Valley · Utah</div>
+      <p class="exc">A sandstone spire, a stranger&rsquo;s recommendation, and a quiet hour I didn&rsquo;t know I was waiting for.</p>
+      <div class="foot"><span>Chapter I</span><span class="arrow">→</span></div>
+    </a>
+
+    <!-- Row 2: short text + photo + short text + photo -->
+    <a class="card span-2 text-led">
+      <div class="top"><span class="n">II</span><span class="d">20·VII·25</span></div>
+      <h3>Below the sea, <em>above</em> the sky.</h3>
+      <div class="place">Death Valley · California</div>
+      <p class="exc">This place earned its name. Below sea level, above the clouds, nothing in between except the heat and a few honest thoughts about endings.</p>
+      <div class="foot"><span>Chapter II</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card span-2">
+      <div class="top"><span class="n">III</span><span class="d">21·VII·25</span></div>
+      <div class="pic"><img src="../images/03-arizona.jpg" alt="Arizona"></div>
+      <h3>Please never <em>find me</em>.</h3>
+      <div class="place">Vermilion Cliffs · Arizona</div>
+      <p class="exc">There are folds in the red rock big enough to lose a life inside of.</p>
+      <div class="foot"><span>Chapter III</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card span-2 terra">
+      <div class="top"><span class="n">V</span><span class="d">23·VII·25</span></div>
+      <h3>Is <em>this</em> real.</h3>
+      <div class="place">Upper Antelope Canyon</div>
+      <p class="exc">The walls move like fabric. The light arrives once a day and the rest is patience. Solo traveller souls share looks and ask nothing.</p>
+      <div class="foot"><span>Chapter V</span><span class="arrow">→</span></div>
+    </a>
+
+    <!-- Row 3: photo led + photo led + tall text -->
+    <a class="card span-2">
+      <div class="top"><span class="n">VI</span><span class="d">25·VII·25</span></div>
+      <div class="pic"><img src="../images/06-zion.jpg" alt="Zion"></div>
+      <h3>On the way to <em>Angels Landing</em>.</h3>
+      <div class="place">Zion Canyon · Utah</div>
+      <p class="exc">The trail folds itself into the cliff like a question being asked over and over.</p>
+      <div class="foot"><span>Chapter VI</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card span-2">
+      <div class="top"><span class="n">VII</span><span class="d">27·VII·25</span></div>
+      <div class="pic"><img src="../images/07-sequoia.jpg" alt="Sequoia"></div>
+      <h3>Twenty-nine, beside <em>two thousand</em>.</h3>
+      <div class="place">Sequoia National Park</div>
+      <p class="exc">The forest does not console you so much as quietly correct your sense of proportion.</p>
+      <div class="foot"><span>Chapter VII</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card span-2 dark text-led">
+      <div class="top"><span class="n">VIII</span><span class="d">30·VII·25 · Diary</span></div>
+      <h3>Could not <em>sleep</em>.</h3>
+      <div class="place">Horseshoe Bend · 04:30</div>
+      <p class="exc">&ldquo;4:30 AM, could not sleep. 5:21 AM, no sun today. 5:25 AM, sun left the chat.&rdquo;<br>— a short obituary for a morning that almost happened.</p>
+      <div class="foot"><span>Chapter VIII</span><span class="arrow">→</span></div>
+    </a>
+
+    <!-- Row 4: golden hour wide + 2 short -->
+    <a class="card hero-card span-3" style="min-height:380px">
+      <div class="pic"><img src="../images/09-golden-hour.jpg" alt="Golden hour"></div>
+      <div class="overlay">
+        <div class="top"><span class="n">IX</span><span class="d">01·VIII·25</span></div>
+        <div>
+          <h3>A random <em>blessing</em>.</h3>
+          <div class="place">Sequoia again · California</div>
+        </div>
+        <div class="foot"><span>Golden hour, on the way out of the woods</span><span class="arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card span-3 text-led">
+      <div class="top"><span class="n">X</span><span class="d">02·VIII·25</span></div>
+      <h3>Memorial Day, <em>Mist Trail</em>.</h3>
+      <div class="place">Vernal &amp; Nevada Falls · Yosemite</div>
+      <p class="exc">The Memorial Day crowd got me. The bears did not. Halfway up I forgot what I was here for and let the spray decide for me.</p>
+      <div class="foot"><span>Chapter X</span><span class="arrow">→</span></div>
+    </a>
+
+    <!-- Row 5: belgium hero + santa monica -->
+    <a class="card span-3">
+      <div class="top"><span class="n">XI</span><span class="d">03·VIII·25 · Loud</span></div>
+      <div class="pic"><img src="../images/11-lommelwood.jpg" alt="Lommelwood"></div>
+      <h3>My favorite <em>energy</em>.</h3>
+      <div class="place">MXGP of Flanders · Lommelwood, BE</div>
+      <p class="exc">Two-stroke, four-stroke, sunburn, beer, the kind of cheering you feel through your shoes. A reminder that beauty doesn&rsquo;t have to be quiet to be holy.</p>
+      <div class="foot"><span>Chapter XI</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card span-3">
+      <div class="top"><span class="n">XII</span><span class="d">05·VIII·25 · Finis</span></div>
+      <div class="pic"><img src="../images/12-santa-monica.jpg" alt="Santa Monica"></div>
+      <h3>Pacific Park, <em>no one awake</em>.</h3>
+      <div class="place">Santa Monica Pier · California</div>
+      <p class="exc">Fresh air, rising sun, an empty boardwalk at one of the most iconic spots in the world. Briefly, the carousel was mine.</p>
+      <div class="foot"><span>Chapter XII</span><span class="arrow">→</span></div>
+    </a>
+
+  </section>
+
+  <section class="pull-block">
+    <div class="lq">&ldquo;</div>
+    <div>
+      <div class="q">Some of it was <em>beautiful</em> and some of it was not, and both <em>deserve a page</em>.</div>
+      <div class="by">— from the opening, page i</div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div>
+      <div class="lab sans">About the author</div>
+      <h4>I am a slow traveller and a quick <em>crier</em>.</h4>
+      <p>Born in Hungary, based in Belgium, awake most often at hours that were not designed for company. I write to remember what places felt like, because photographs only ever remember what they looked like.</p>
+    </div>
+    <div>
+      <div class="lab sans">The frequency</div>
+      <h4>A new piece <em>roughly</em> when one is ready.</h4>
+      <p>This is a folio, not a feed. Issue Nº I went up in twelve installments across July and August 2025. Issue Nº II will follow when the next country decides to let me in.</p>
+    </div>
+    <div>
+      <div class="lab sans">Letters</div>
+      <h4>If a piece <em>found you</em>, that&rsquo;s reason enough.</h4>
+      <p>Write back, if you&rsquo;d like &mdash; about a place, a feeling, a recommendation, or the unrecommendation of a place I should never go. I read everything. I answer most things.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <div class="ft-brand">Field<br><em>folio</em>.</div>
+      <div class="ft-tag">A field journal of places &amp; the weather inside of them. Issue Nº I &mdash; twelve pieces, in the order they happened.</div>
+      <a href="https://instagram.com/szabina.bks" class="ig-big">@szabina.bks ↗</a>
+    </div>
+    <div class="col sans">
+      <h5>The issue</h5>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">I.&nbsp; Monument Valley</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">II.&nbsp; Death Valley</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">III.&nbsp; Arizona</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">IV.&nbsp; Grand Canyon</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">V.&nbsp; Antelope Canyon</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">VI.&nbsp; Zion</a>
+    </div>
+    <div class="col sans">
+      <h5>continued</h5>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">VII.&nbsp; Sequoia</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">VIII.&nbsp; Could Not Sleep</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">IX.&nbsp; A Random Blessing</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">X.&nbsp; Mist Trail</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">XI.&nbsp; Lommelwood</a>
+      <a href="#" style="font-family:Spectral,serif;text-transform:none;letter-spacing:0">XII.&nbsp; Pacific Park</a>
+    </div>
+  </footer>
+
+  <div class="copy">
+    <span>© MMXXV — Szabina B.</span>
+    <span>Set in Bodoni Moda · Spectral · Archivo</span>
+    <span>Antwerp, BE → everywhere else.</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Biggest of All — Szabina, Folio Vol. I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#efe5d2;
+    --bg-panel:#e7d9bd;
+    --paper:#f8f1e2;
+    --ink:#1a0c05;
+    --ink-soft:#3b251a;
+    --muted:#7a6450;
+    --terra:#b8401b;
+    --terra-deep:#7a2a10;
+    --mahogany:#4a1c0c;
+    --rule:#3b251a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Spectral", Georgia, serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .display{font-family:"Bodoni Moda", "Didot", serif}
+  .sans{font-family:"Archivo", -apple-system, sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.16em;font-size:11px}
+  .italic{font-style:italic}
+
+  /* ───────── Top bar ───────── */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 56px;border-bottom:1px solid var(--rule)}
+  .topbar .brand{font-family:"Bodoni Moda",serif;font-weight:700;font-size:22px;letter-spacing:-0.01em}
+  .topbar .brand .dot{color:var(--terra)}
+  .topbar nav{display:flex;gap:36px}
+  .topbar .right{display:flex;gap:36px;align-items:center}
+  .topbar .ig{background:var(--ink);color:var(--paper);padding:8px 14px}
+
+  /* ───────── Chapter strap ───────── */
+  .strap{padding:14px 56px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;font-size:12px;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:0.22em}
+  .strap a.back{color:var(--terra);}
+  .strap .seg{display:flex;gap:32px}
+
+  /* ───────── Hero ───────── */
+  .hero{position:relative;height:780px;background:var(--ink);overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(26,12,5,.55) 0%, rgba(26,12,5,.15) 35%, rgba(26,12,5,.85) 100%)}
+  .hero .inside{position:absolute;inset:0;z-index:2;padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper)}
+  .hero .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .hero .top .ch{font-family:"Bodoni Moda",serif;font-style:italic;font-size:22px;color:#ffd7a8}
+  .hero .top .badge{background:var(--terra);padding:10px 14px;color:var(--paper)}
+  .hero .bot{display:flex;flex-direction:column;gap:24px;max-width:1100px}
+  .hero h1{font-family:"Bodoni Moda",serif;font-weight:500;font-size:130px;line-height:.9;letter-spacing:-0.025em;color:var(--paper)}
+  .hero h1 em{font-style:italic;color:#ffb88c;font-weight:400}
+  .hero .meta-line{display:flex;gap:36px;align-items:center;color:#f0d6b8;font-family:"Spectral",serif;font-style:italic;font-size:22px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);max-width:1000px}
+  .hero .meta-line .lab{font-family:"Archivo",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:#ffb88c;display:block}
+  .hero .meta-line > div{padding-top:18px}
+
+  /* ───────── Standfirst row ───────── */
+  .standfirst{padding:80px 56px 60px;display:grid;grid-template-columns:280px 1fr 280px;gap:48px;align-items:start;border-bottom:1px solid var(--rule)}
+  .standfirst .l{font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--muted);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+  .standfirst .l .pair{display:flex;flex-direction:column;gap:4px}
+  .standfirst .l .pair .val{font-family:"Bodoni Moda",serif;font-style:italic;text-transform:none;letter-spacing:-0.01em;color:var(--ink);font-size:22px;line-height:1}
+  .standfirst .ld{font-family:"Bodoni Moda",serif;font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-0.012em;color:var(--ink)}
+  .standfirst .ld em{font-style:italic;color:var(--terra-deep)}
+  .standfirst .r{font-family:"Spectral",serif;color:var(--ink-soft);font-style:italic;font-size:18px;line-height:1.5;padding-top:18px}
+
+  /* ───────── Body ───────── */
+  .body{padding:80px 56px;display:grid;grid-template-columns:280px 1fr 280px;gap:48px;align-items:start}
+  .body .gutter{font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--muted);position:sticky;top:24px}
+  .body .gutter .sec{margin-bottom:36px;display:flex;flex-direction:column;gap:8px}
+  .body .gutter .sec .n{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--terra);font-size:48px;line-height:.8;text-transform:none;letter-spacing:-0.01em}
+  .body .gutter .sec .title{font-family:"Spectral",serif;font-style:italic;text-transform:none;letter-spacing:0;color:var(--ink);font-size:17px;line-height:1.3;font-weight:400}
+  .body .gutter .sec.active .n{color:var(--terra)}
+  .body .gutter .sec .title{color:var(--ink-soft)}
+  .body .gutter .sec.active .title{color:var(--ink)}
+
+  .prose{font-family:"Spectral",serif;font-size:21px;line-height:1.65;color:var(--ink);font-weight:400}
+  .prose p{margin-bottom:24px;text-wrap:pretty}
+  .prose p:first-of-type::first-letter{font-family:"Bodoni Moda",serif;font-size:120px;line-height:.85;float:left;padding:12px 14px 0 0;color:var(--terra);font-weight:500;font-style:italic}
+  .prose p:first-of-type::first-line{font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+  .prose h3{font-family:"Bodoni Moda",serif;font-weight:500;font-style:italic;font-size:36px;color:var(--ink);margin:48px 0 20px;letter-spacing:-0.012em;line-height:1.05}
+  .prose h3 em{color:var(--terra-deep);font-weight:400}
+  .prose .pull{margin:56px -40px;padding:48px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-family:"Bodoni Moda",serif;font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-0.018em;color:var(--ink);text-align:center}
+  .prose .pull em{font-style:italic;color:var(--terra-deep)}
+  .prose .pull .who{display:block;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--muted);margin-top:24px;font-weight:500}
+
+  .prose .aside{background:var(--bg-panel);padding:24px 28px;margin:32px 0;border-left:3px solid var(--terra);font-style:italic;font-size:19px;color:var(--ink-soft);line-height:1.5}
+
+  .body .side{font-family:"Spectral",serif;color:var(--ink-soft);font-style:italic;font-size:17px;line-height:1.55;padding-top:18px;position:sticky;top:24px;display:flex;flex-direction:column;gap:24px}
+  .body .side .sl{font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--terra);font-style:normal;display:block;margin-bottom:8px}
+
+  /* ───────── Image grid ───────── */
+  .img-grid{padding:48px 56px 80px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:240px;gap:8px}
+  .img-grid .ig-item{position:relative;background:var(--ink);overflow:hidden}
+  .img-grid .ig-item img{width:100%;height:100%;object-fit:cover}
+  .img-grid .ig-item.big{grid-row:span 2;grid-column:span 2}
+  .img-grid .ig-item .num{position:absolute;top:14px;left:14px;background:var(--paper);color:var(--ink);padding:6px 10px;font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:500}
+  .img-grid .ig-item .cap{position:absolute;bottom:14px;left:14px;right:14px;color:var(--paper);font-family:"Spectral",serif;font-style:italic;font-size:14px;display:flex;justify-content:space-between;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+  /* ───────── Diary (data style) ───────── */
+  .diary{padding:64px 56px;background:var(--ink);color:var(--paper)}
+  .diary .header{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:end;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:36px}
+  .diary .header .n{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--terra);font-size:120px;line-height:.7}
+  .diary .header h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:52px;line-height:1;letter-spacing:-0.015em}
+  .diary .header h3 em{font-style:italic;color:#ffb88c}
+  .diary .header .r{text-align:right;font-family:"Spectral",serif;font-style:italic;color:#d4c2a8;font-size:17px}
+  .diary table{width:100%;border-collapse:collapse}
+  .diary tr{border-top:1px solid rgba(255,255,255,.12)}
+  .diary td{padding:18px 0;vertical-align:top}
+  .diary td.t{width:120px;font-family:"Archivo",sans-serif;color:#ffb88c;text-transform:uppercase;letter-spacing:.18em;font-size:12px;padding-top:24px}
+  .diary td.e{font-family:"Spectral",serif;font-size:20px;line-height:1.45;font-style:italic;color:#f0d6b8}
+  .diary td.e em{color:#ffb88c;font-style:italic}
+  .diary td.tmp{width:80px;text-align:right;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--terra);font-size:32px}
+
+  /* ───────── Closing ───────── */
+  .closing{padding:96px 56px;text-align:center}
+  .closing .lab{color:var(--terra);margin-bottom:36px}
+  .closing .end{font-family:"Bodoni Moda",serif;font-weight:500;font-size:84px;line-height:1;letter-spacing:-0.02em;color:var(--ink)}
+  .closing .end em{font-style:italic;color:var(--terra-deep)}
+  .closing .sign{margin-top:48px;font-family:"Bodoni Moda",serif;font-style:italic;font-size:36px;color:var(--ink)}
+  .closing .meta{margin-top:14px;color:var(--muted);font-family:"Archivo",sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:11px}
+
+  /* ───────── Next chapter ───────── */
+  .next{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+  .next a{padding:48px 56px;display:flex;flex-direction:column;gap:18px;background:var(--bg);transition:.2s}
+  .next a:hover{background:var(--bg-panel)}
+  .next a.prev{border-right:1px solid var(--rule);color:var(--muted)}
+  .next a.fwd{text-align:right}
+  .next .lab{color:var(--terra)}
+  .next .title{font-family:"Bodoni Moda",serif;font-weight:500;font-size:48px;line-height:1;letter-spacing:-0.015em;color:var(--ink)}
+  .next .title em{font-style:italic;color:var(--terra-deep)}
+  .next .place{font-family:"Spectral",serif;font-style:italic;color:var(--ink-soft);font-size:18px}
+  .next .arrow{font-family:"Bodoni Moda",serif;font-size:36px;font-style:italic;color:var(--terra)}
+
+  /* ───────── Footer ───────── */
+  .footer{padding:48px 56px;background:#0c0703;color:#7a6450;display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.22em}
+  .footer .ig{color:var(--terra)}
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Szabina<span class="dot">.</span></div>
+    <nav class="sans">
+      <a href="b-home.html">Folio</a>
+      <a href="#">Index</a>
+      <a href="#">Plates</a>
+      <a href="#">About</a>
+      <a href="#">Subscribe</a>
+    </nav>
+    <div class="right sans">
+      <a href="https://instagram.com/szabina.bks" class="ig">@szabina.bks ↗</a>
+    </div>
+  </div>
+
+  <div class="strap">
+    <a href="b-home.html" class="back">← Vol. I · Index</a>
+    <div class="seg"><span>Chapter IV</span><span>04 / 12</span></div>
+    <span>22 · VII · 25 &nbsp; · &nbsp; 36° 03&rsquo; N · 112° 08&rsquo; W</span>
+  </div>
+
+  <section class="hero">
+    <img src="../images/04-grand-canyon.jpg" alt="Grand Canyon">
+    <div class="inside">
+      <div class="top">
+        <div class="ch">Chapter IV — Featured</div>
+        <div class="badge sans">Field piece · Long read</div>
+      </div>
+      <div class="bot">
+        <h1>The <em>Biggest</em><br>of All.</h1>
+        <div class="meta-line">
+          <div>
+            <span class="lab">Place</span>
+            Grand Canyon, South Kaibab Trail
+          </div>
+          <div>
+            <span class="lab">Author</span>
+            Szabina B.
+          </div>
+          <div>
+            <span class="lab">Duration</span>
+            5 hours, 1,840 m descent
+          </div>
+          <div>
+            <span class="lab">Temperature</span>
+            41 °C in the shade
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="standfirst">
+    <div class="l">
+      <div class="pair"><span>Filed</span><span class="val">22 · VII · 25</span></div>
+      <div class="pair"><span>Words</span><span class="val">1,840</span></div>
+      <div class="pair"><span>Read</span><span class="val">8 min</span></div>
+      <div class="pair"><span>Plates</span><span class="val">7</span></div>
+    </div>
+    <div class="ld">No photograph survives this place. You stand at the rim and the scale rearranges your idea of what a hole in the earth can <em>be</em>. I cried twice on the way down and once on the way up, and only one of those times was from the&nbsp;heat.</div>
+    <div class="r">&mdash; from an entry written on the back of a National Park map, between mile two and mile three of the South Kaibab Trail, somewhere past the point where the canyon starts to take it personally.</div>
+  </section>
+
+  <section class="body">
+    <aside class="gutter">
+      <div class="sec active"><span class="n">I</span><span class="title">The lie of the rim</span></div>
+      <div class="sec"><span class="n">II</span><span class="title">Going down</span></div>
+      <div class="sec"><span class="n">III</span><span class="title">Mile three, the heat</span></div>
+      <div class="sec"><span class="n">IV</span><span class="title">Coming back up</span></div>
+      <div class="sec"><span class="n">V</span><span class="title">A small reckoning</span></div>
+    </aside>
+
+    <div class="prose">
+      <p>The first lie they tell you is that the rim is the canyon. The rim is not the canyon. The rim is a railing &mdash; a fence and a coin-operated telescope and a sign asking you, kindly, not to go any further. Most people stop here. Most people are correct to.</p>
+
+      <p>I did not stop here. I read three blog posts and two warnings, and I packed four litres of water, and I went down anyway, because it had taken me a long time to drive across two states to do this exact stupid thing.</p>
+
+      <div class="aside">A note: a ranger at the trailhead asked me if I had told someone where I was going. I had not. I told <em>her</em>. She wrote it down in a little book. I have thought about that little book several times since.</div>
+
+      <h3>II. <em>Going down</em></h3>
+
+      <p>The trail drops fast and does not ask. Within twenty minutes the river is a green thread at the bottom of a thing that no longer feels like landscape. It feels like architecture &mdash; like someone built this on purpose, and you are inside their drawing.</p>
+
+      <p>I passed a couple from Munich on their way back up. They looked at me the way people look at a sandwich they have already eaten and slightly regret. <em>Take it slow</em>, the man said. I did not take it slow. I was twenty-nine and recently heartbroken and the canyon was, briefly, a thing I could win against.</p>
+
+      <div class="pull">No photograph <em>survives</em> this place.<span class="who">Note to self · 14:22 · Mile 2.4</span></div>
+
+      <h3>III. Mile <em>three</em>, the heat.</h3>
+
+      <p>At Cedar Ridge the wind dies and the heat arrives in a single fat sheet. There is a composting toilet and a mule and a sign that says, with admirable understatement, <em>Going down is optional. Going up is mandatory.</em> I sat in the only available stripe of shade and ate an entire bag of pretzels.</p>
+
+      <p>It was at Cedar Ridge that I cried the first time. Not for any specific reason. For the size of the thing. For the idea that this was here before me, and would be here after, and didn&rsquo;t especially care which way I went. There is a particular flavour of crying that happens only at scale. It is not sad. It is large.</p>
+
+      <p>I rationed water. I rationed thoughts. I sat for ten more minutes than I had planned to. Then I stood up, dusted off the back of my shorts, and started walking back the way I had come, because the only way out is the way in, and the only way up is up.</p>
+
+      <h3>IV. <em>Coming back up</em></h3>
+
+      <p>This is the part of the story that is not interesting. I walked slowly. I drank water. I let the people who were quicker than me go past, and I let the people who were slower stay slow. A man with a six-year-old daughter passed me. The daughter was singing. The daughter was, frankly, the better hiker. I was passed by a child singing about a cat.</p>
+
+      <p>The second cry happened at the last switchback, half a kilometre from the top, when I realised I was going to make it and that I had never, not really, been sure that I would. This cry was different. This cry was about the fact that I had been afraid of something and done it anyway, and there was no one at the top to tell about it, and that was fine, actually. That was the whole point.</p>
+
+      <h3>V. A small <em>reckoning</em>.</h3>
+
+      <p>I sat on a low wall at the rim and watched the sun go orange and the rock go pink and the tour buses arrive for the sunset crowd. They poured out, took the photograph everyone takes, and got back in. I do not begrudge them this. The view from the rim is also a view. It is just not the one I came here for.</p>
+
+      <p>I drove back to Tusayan and ate a plate of nothing-in-particular at a place called the Yippee-Ei-O. I went to bed at half past nine. I dreamed of a child singing about a cat. In the morning I drove east, toward Page and the slot canyons and a sunrise that, as it would turn out, I would not get to&nbsp;see.</p>
+    </div>
+
+    <aside class="side">
+      <div>
+        <span class="sl">Stats &mdash; the trail</span>
+        Round trip: 9.7 km<br>
+        Net descent: 1,840 m<br>
+        Time on foot: 5 h 12 min<br>
+        Water consumed: 3.6 L<br>
+        Pretzels consumed: regrettable.
+      </div>
+      <div>
+        <span class="sl">If you go</span>
+        Start at first light. Bring twice the water you think. Don&rsquo;t descend in July if you can avoid it. Do it anyway, if you can&rsquo;t.
+      </div>
+      <div>
+        <span class="sl">Heard along the way</span>
+        &ldquo;Going down is optional. Going up is mandatory.&rdquo;<br>
+        — Sign, Cedar Ridge.
+      </div>
+    </aside>
+  </section>
+
+  <section class="img-grid">
+    <div class="ig-item big">
+      <img src="../images/04-grand-canyon-b.jpg" alt="Grand Canyon trail">
+      <div class="num">Plate 02</div>
+      <div class="cap"><span>Switchback at mile 2</span><span>14:42</span></div>
+    </div>
+    <div class="ig-item">
+      <img src="../images/04-grand-canyon.jpg" alt="Trail">
+      <div class="num">Plate 03</div>
+      <div class="cap"><span>The first descent</span><span>13:18</span></div>
+    </div>
+    <div class="ig-item">
+      <img src="../images/03-arizona.jpg" alt="Rock">
+      <div class="num">Plate 04</div>
+      <div class="cap"><span>Wall, looking south</span><span>15:30</span></div>
+    </div>
+    <div class="ig-item">
+      <img src="../images/05-antelope.jpg" alt="Slot canyon">
+      <div class="num">Plate 05</div>
+      <div class="cap"><span>Side canyon detour</span><span>16:04</span></div>
+    </div>
+    <div class="ig-item">
+      <img src="../images/01-monument-valley.jpg" alt="Sunset">
+      <div class="num">Plate 06</div>
+      <div class="cap"><span>The drive home, after</span><span>20:11</span></div>
+    </div>
+    <div class="ig-item">
+      <img src="../images/02-death-valley.jpg" alt="Texture">
+      <div class="num">Plate 07</div>
+      <div class="cap"><span>Detail, sandstone</span><span>17:48</span></div>
+    </div>
+  </section>
+
+  <section class="diary">
+    <div class="header">
+      <div class="n">§</div>
+      <h3>The <em>log</em> &mdash; from a notebook, in pencil, mostly legible.</h3>
+      <div class="r">South Kaibab Trail, Grand Canyon NP<br>22 · VII · 25 · solo</div>
+    </div>
+    <table>
+      <tr><td class="t">06:42</td><td class="e">First light. Coffee is bad but it is <em>warm</em>. The rim is grey. The rim is briefly disappointing.</td><td class="tmp">14°</td></tr>
+      <tr><td class="t">07:18</td><td class="e">Started. Ranger took my name. Trail is empty. I am the only person doing this stupid thing today, possibly.</td><td class="tmp">16°</td></tr>
+      <tr><td class="t">09:04</td><td class="e">Cedar Ridge. <em>The size of it.</em> Cried, briefly. No one saw. The mule saw. The mule did not care.</td><td class="tmp">28°</td></tr>
+      <tr><td class="t">11:30</td><td class="e">Skeleton Point. Turnaround. The river is closer than it looks and further than it is. I am turning back now.</td><td class="tmp">36°</td></tr>
+      <tr><td class="t">14:14</td><td class="e">Mile 2, climbing. A child sang past me. The child sang about a cat. I have not stopped thinking about this.</td><td class="tmp">41°</td></tr>
+      <tr><td class="t">16:30</td><td class="e">Rim. <em>Made it.</em> Cried again. Different cry. Better cry. Will write this down later.</td><td class="tmp">34°</td></tr>
+      <tr><td class="t">21:30</td><td class="e">Motel. Bed. <em>Good day.</em> Phone off. Tomorrow: Antelope, sunrise, please.</td><td class="tmp">24°</td></tr>
+    </table>
+  </section>
+
+  <section class="closing">
+    <div class="lab sans">— finis —</div>
+    <div class="end">The only way out is the <em>way in</em>.</div>
+    <div class="sign">— Szabina</div>
+    <div class="meta">written from the Yippee-Ei-O, Tusayan, AZ · 22:08 local</div>
+  </section>
+
+  <section class="next">
+    <a href="#" class="prev">
+      <span class="lab sans">← Previously, Chapter III</span>
+      <span class="title">Please never <em>find me</em>.</span>
+      <span class="place">Vermilion Cliffs · Arizona</span>
+    </a>
+    <a href="#" class="fwd">
+      <span class="lab sans">Next, Chapter V →</span>
+      <span class="title">Is <em>this</em> real.</span>
+      <span class="place">Upper Antelope Canyon · Page, AZ</span>
+    </a>
+  </section>
+
+  <footer class="footer">
+    <span>© MMXXV — Szabina B.</span>
+    <span>Field / Folio · Vol. I · Chapter IV</span>
+    <a href="https://instagram.com/szabina.bks" class="ig">@szabina.bks ↗</a>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Szabina — Blog Directions</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html,body,#root{margin:0;padding:0;height:100%;background:#f0eee9}
+  iframe{border:0;display:block;background:#f5ecdc}
+  .label-line{
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:rgba(60,40,30,0.6);
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+  const { useState, useEffect } = React;
+
+  function PageFrame({ src, w, h }) {
+    return (
+      <iframe
+        src={src}
+        style={{ width: w, height: h }}
+        title={src}
+        loading="lazy"
+      />
+    );
+  }
+
+  function App() {
+    return (
+      <DesignCanvas
+        title="Szabina — A field journal"
+        subtitle="Two editorial directions, each shown as a Home page + a sample Story page. Click any artboard to open fullscreen."
+      >
+        <DCSection
+          id="bookplate"
+          title="Direction A · The Bookplate"
+          subtitle="Classic literary. Cormorant Garamond + IBM Plex Mono. Cream paper, terracotta accents, single-column index. Photographs treated as plates in a printed book."
+        >
+          <DCArtboard id="a-home" label="Home · The Index" width={1440} height={4300}>
+            <PageFrame src="pages/a-home.html" w={1440} h={4300} />
+          </DCArtboard>
+          <DCArtboard id="a-post" label="Story · Chapter I, Monument Valley" width={1440} height={4500}>
+            <PageFrame src="pages/a-post.html" w={1440} h={4500} />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection
+          id="folio"
+          title="Direction B · Field / Folio"
+          subtitle="Modernist editorial. Bodoni Moda + Spectral + Archivo. Sand paper, deep terracotta and ink panels, asymmetric magazine grid. More architectural, more contrasty."
+        >
+          <DCArtboard id="b-home" label="Home · Folio Vol. I" width={1440} height={4400}>
+            <PageFrame src="pages/b-home.html" w={1440} h={4400} />
+          </DCArtboard>
+          <DCArtboard id="b-post" label="Story · Chapter IV, Grand Canyon" width={1440} height={4900}>
+            <PageFrame src="pages/b-post.html" w={1440} h={4900} />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Highway That Wouldn't Stop Running — Szabina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5ecdc;
+    --bg-deep:#ede0c8;
+    --ink:#2b1c12;
+    --ink-soft:#5b4030;
+    --muted:#8b7866;
+    --rule:#d8c6ab;
+    --terra:#a83a1e;
+    --terra-deep:#7d2810;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond", Georgia, serif;font-weight:400;-webkit-font-smoothing:antialiased}
+  body{padding:48px 120px 96px}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace;font-weight:400}
+  .small-caps{font-family:"IBM Plex Mono", monospace;text-transform:uppercase;letter-spacing:0.22em;font-size:11px;font-weight:400}
+  .italic{font-style:italic}
+
+  /* ───── Masthead (compact) ───── */
+  .masthead{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+  .wordmark{font-size:22px;letter-spacing:0.32em;font-weight:500;text-transform:uppercase}
+  .crumb{display:flex;gap:18px;color:var(--muted);align-items:center}
+  .crumb a:hover{color:var(--terra)}
+
+  /* ───── Article header ───── */
+  .head{padding:96px 0 56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+  .head .chapter{color:var(--terra);font-style:italic;font-size:18px;letter-spacing:0.04em}
+  .head .chapter .num{color:var(--ink);margin:0 12px;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:13px;letter-spacing:.22em}
+  .head h1{font-weight:300;font-size:108px;line-height:0.96;letter-spacing:-0.018em;max-width:18ch}
+  .head h1 em{font-style:italic;color:var(--terra-deep);font-weight:300}
+  .head .standfirst{font-size:24px;line-height:1.5;color:var(--ink-soft);font-weight:400;font-style:italic;max-width:48ch}
+  .meta-row{display:flex;justify-content:center;gap:32px;padding-top:8px;color:var(--ink-soft);align-items:center}
+  .meta-row .dot{width:5px;height:5px;background:var(--terra);border-radius:50%;display:inline-block;margin-right:14px;vertical-align:middle}
+
+  /* ───── Hero plate ───── */
+  .hero{margin:24px 0 0}
+  .hero .frame{width:100%;height:780px;background:var(--ink);overflow:hidden;position:relative}
+  .hero .frame img{width:100%;height:100%;object-fit:cover}
+  .hero .cap{display:flex;justify-content:space-between;padding:14px 0;color:var(--muted);font-size:13px}
+  .hero .cap .left{font-style:italic;color:var(--ink-soft);font-size:16px;font-family:"Cormorant Garamond",serif}
+
+  /* ───── Body ───── */
+  .body{padding:80px 0 64px;display:grid;grid-template-columns:1fr 640px 1fr;gap:0;align-items:start}
+  .body .gutter-l{padding-right:48px;text-align:right}
+  .body .gutter-r{padding-left:48px}
+  .body .gutter-l .lab,.body .gutter-r .lab{color:var(--muted);font-size:11px}
+  .body .gutter-l .verse{font-style:italic;color:var(--ink-soft);font-size:18px;margin-top:14px;line-height:1.4}
+
+  .prose{font-size:22px;line-height:1.62;color:var(--ink);font-weight:400}
+  .prose p{margin-bottom:22px;text-wrap:pretty}
+  .prose p:first-of-type::first-letter{
+    font-size:104px;line-height:.85;float:left;padding:8px 12px 0 0;color:var(--terra);font-weight:400;font-style:italic;
+  }
+  .prose p:first-of-type::first-line{font-variant:small-caps;letter-spacing:0.04em}
+  .prose h3{font-size:13px;text-transform:uppercase;letter-spacing:.22em;font-family:"IBM Plex Mono",monospace;font-weight:400;color:var(--terra);text-align:center;margin:48px 0 24px;font-style:normal}
+  .prose .pull{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:48px 0;margin:48px -40px;text-align:center;font-size:42px;line-height:1.15;font-weight:300;font-style:italic;color:var(--ink)}
+  .prose .pull em{color:var(--terra-deep);font-style:italic}
+
+  /* ───── Plate II ───── */
+  .plate-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:48px 0 64px;align-items:start}
+  .plate-split .pic{height:520px;background:var(--ink);overflow:hidden}
+  .plate-split .pic img{width:100%;height:100%;object-fit:cover}
+  .plate-split .text{padding:24px 0 0}
+  .plate-split .text .lab{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .plate-split .text p{font-size:21px;line-height:1.55;color:var(--ink-soft);font-weight:400}
+  .plate-split .text p em{color:var(--terra-deep);font-style:italic}
+
+  /* ───── Field notes (the diary) ───── */
+  .fieldnotes{margin:80px 0;padding:64px 80px;background:var(--bg-deep);position:relative}
+  .fieldnotes::before{content:"";position:absolute;inset:0;border:1px solid var(--rule);pointer-events:none;margin:8px}
+  .fieldnotes .label{color:var(--terra);margin-bottom:12px;display:flex;align-items:center;gap:14px}
+  .fieldnotes .label::before,.fieldnotes .label::after{content:"";flex:1;height:1px;background:var(--rule)}
+  .fieldnotes h4{font-weight:300;font-size:44px;text-align:center;margin-bottom:48px;letter-spacing:-0.005em}
+  .fieldnotes h4 em{font-style:italic;color:var(--terra-deep)}
+  .fieldnotes .log{display:grid;grid-template-columns:140px 1fr;gap:24px 36px}
+  .fieldnotes .log .t{font-family:"IBM Plex Mono",monospace;color:var(--terra);font-weight:400;padding-top:4px}
+  .fieldnotes .log .e{font-size:21px;line-height:1.45;color:var(--ink);font-style:italic;font-weight:400}
+  .fieldnotes .log .e em{color:var(--terra-deep);font-style:italic}
+
+  /* ───── Closing ───── */
+  .closing{padding:80px 0;text-align:center}
+  .closing .end{font-size:18px;color:var(--terra);letter-spacing:.4em;margin-bottom:36px}
+  .closing .sig{font-size:64px;font-style:italic;font-weight:300;color:var(--ink);letter-spacing:-0.02em;line-height:1}
+  .closing .sig .amp{color:var(--terra)}
+  .closing .where{margin-top:18px;color:var(--muted)}
+
+  /* ───── Next ───── */
+  .nextrow{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:48px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);align-items:center}
+  .nextrow .lab{color:var(--muted);margin-bottom:8px;font-size:12px}
+  .nextrow .t{font-size:36px;font-weight:300;letter-spacing:-0.01em}
+  .nextrow .t em{font-style:italic;color:var(--terra-deep)}
+  .nextrow .right{text-align:right}
+  .nextrow .next-pic{display:flex;gap:24px;align-items:center;justify-content:flex-end}
+  .nextrow .next-pic .thumb{width:120px;height:120px;background:var(--ink);overflow:hidden;flex-shrink:0}
+  .nextrow .next-pic .thumb img{width:100%;height:100%;object-fit:cover}
+
+  /* ───── Foot ───── */
+  .foot{display:flex;justify-content:space-between;padding-top:40px;color:var(--muted);align-items:baseline}
+  .foot .l{font-style:italic;color:var(--ink-soft)}
+  .foot a:hover{color:var(--terra)}
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="wordmark">Szabina</div>
+    <nav class="crumb small-caps">
+      <a href="a-home.html">← The Index</a>
+      <span>Chapter I</span>
+      <a href="#">Plates</a>
+      <a href="#">About</a>
+      <a href="https://instagram.com/szabina.bks">@szabina.bks</a>
+    </nav>
+  </header>
+
+  <section class="head">
+    <div class="chapter"><span class="num">CHAPTER I</span>· Field Journal · Issue Nº I ·<span class="num">19·VII·25</span></div>
+    <h1>The Highway That Wouldn&rsquo;t <em>Stop Running</em></h1>
+    <p class="standfirst">A sandstone spire, a stranger&rsquo;s recommendation, and the small private feeling that we are all of us just looking for somewhere to keep going.</p>
+    <div class="meta-row mono"><span><span class="dot"></span>Monument Valley</span><span><span class="dot"></span>Utah · Arizona, USA</span><span><span class="dot"></span>1,400 words · 5 min</span></div>
+  </section>
+
+  <figure class="hero">
+    <div class="frame"><img src="../images/01-monument-valley.jpg" alt="Monument Valley spire at golden hour"></div>
+    <figcaption class="cap">
+      <div class="left">Plate I · Totem Pole, before the light goes blue.</div>
+      <div class="mono">35° 59&rsquo; N · 110° 04&rsquo; W &nbsp; · &nbsp; ƒ/5.6 · 1/640s · ISO 200</div>
+    </figcaption>
+  </figure>
+
+  <article class="body">
+    <aside class="gutter-l">
+      <div class="lab mono">§ 01 — Arrival</div>
+      <div class="verse">&ldquo;Location recommended by Forrest Gump.&rdquo;<br>— caption, original.</div>
+    </aside>
+
+    <div class="prose">
+      <p>The valley is recommended, in the end, by a man who simply wouldn&rsquo;t stop running. I read about it years ago and forgot. I remembered again at a gas station in Kayenta, holding a melted chocolate bar I would not eat, looking at a postcard rack of a place I had not realized was twenty minutes away.</p>
+
+      <p>I drove down US-163 with the windows open and the music off. The road does the thing it does in the photographs. The land does the thing it does. Both of them seem to know they&rsquo;re being looked at, and both of them have decided not to care.</p>
+
+      <div class="pull">There is a kind of <em>silence</em> here that is not the absence of sound, but the absence of being asked for anything.</div>
+
+      <p>I had been moving for a week by then. Phoenix, Sedona, a wrong turn outside Flagstaff that turned into the only good evening of the month. I had said almost nothing out loud in three days. Somewhere between the first mesa and the second I started talking to the dashboard. The dashboard, generously, did not respond.</p>
+
+      <h3>· · ·</h3>
+
+      <p>The Totem Pole is one spire. There are dozens like it, but this one is the thin one, the one that looks impossible from any angle. I parked on the shoulder. I sat in the dirt. The light moved across it the way light moves across a face you used to know &mdash; first warm, then doubtful, then gone.</p>
+
+      <p>I waited until the colour left the rock. I waited until the cold came up from the ground, the way the ground does that, here, even in July. I waited until I had cried a small acceptable amount about no one specific. Then I drove back up the highway to a motel whose name I cannot remember, and slept for ten hours, and woke up changed in the small ways that don&rsquo;t look like anything in a mirror.</p>
+    </div>
+
+    <aside class="gutter-r">
+      <div class="lab mono">§ 02 — A note</div>
+      <div class="verse" style="text-align:left">The drive from Page to the valley is the kind of drive that fixes things you didn&rsquo;t know were broken.</div>
+    </aside>
+  </article>
+
+  <section class="plate-split">
+    <div class="pic"><img src="../images/01-monument-valley-b.jpg" alt="Mittens at distance"></div>
+    <div class="text">
+      <div class="lab mono">PLATE II · The Mittens at distance, late afternoon.</div>
+      <p>The two big ones are called Mittens because they have, the both of them, a thumb. I cannot tell you whose thumbs. From the overlook they look like they are <em>waving</em>, which is an unkindness if you are out here alone. I waved back anyway. There was no one to see me do it.</p>
+      <p>A Navajo woman selling silver at the visitor centre asked me where I was going next. <em>Home, eventually</em>, I said. She nodded as if she had heard that before, and probably said it herself, and probably found it as funny as I did.</p>
+    </div>
+  </section>
+
+  <section class="fieldnotes">
+    <div class="label small-caps">Field Notes</div>
+    <h4>What I wrote down <em>in the car</em>.</h4>
+    <div class="log">
+      <div class="t">18:42</div>
+      <div class="e">The light here is not orange. It is <em>several oranges at once</em>, layered like a thing baked.</div>
+
+      <div class="t">19:07</div>
+      <div class="e">A truck passed me doing 90. The driver waved. He had a dog in his lap. We were the only two people for a long time.</div>
+
+      <div class="t">19:51</div>
+      <div class="e">Sun is gone but the rock is still warm. The rock is going to be warm for another hour. I would like to be warm for another hour.</div>
+
+      <div class="t">20:14</div>
+      <div class="e">There is a kind of quiet that I have been looking for my entire life. I think I found a corner of it tonight. I would like to come back for the rest.</div>
+
+      <div class="t">22:00</div>
+      <div class="e">Bed. <em>Good day.</em> Phone off.</div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="end small-caps">· F I N I S ·</div>
+    <div class="sig">— Szabina<span class="amp">.</span></div>
+    <div class="where mono">Written from a motel desk in Kayenta, 23:14 local.</div>
+  </section>
+
+  <section class="nextrow">
+    <div>
+      <div class="lab small-caps mono">Previously</div>
+      <div class="t" style="color:var(--muted)">&mdash;</div>
+    </div>
+    <div class="right next-pic">
+      <div>
+        <div class="lab small-caps mono">Next, Chapter II</div>
+        <div class="t">Below the Sea, <em>Above</em> the Sky →</div>
+      </div>
+      <div class="thumb"><img src="../images/02-death-valley.jpg" alt="Death Valley"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="l">Szabina · Field Notes · Issue Nº I</div>
+    <div class="mono">© MMXXV &nbsp;·&nbsp; <a href="https://instagram.com/szabina.bks">@szabina.bks</a></div>
+  </footer>
+
+</body>
+</html>
